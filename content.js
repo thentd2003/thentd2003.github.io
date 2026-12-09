@@ -126,6 +126,26 @@ window.SITE_DATA = {
     },
     {
       designator: "U6",
+      section: "embedded",
+      status: "Complete",
+      statusClass: "",
+      title: "Self-Healing BeagleY-AI Cluster Server",
+      blurb: "A fault-tolerant 4-board web server cluster: a load balancer spreads traffic across three workers, and its Cortex-R5F real-time core physically power-cycles any worker that freezes, even if Linux on the load balancer hangs.",
+      tags: ["Embedded Linux", "Zephyr RTOS", "Team of 4"],
+      image: "thumbnails/cluster_server.jpg",
+      imageAlt: "Four BeagleY-AI boards wired to a relay module, current sensors and an LED ring",
+      mediaLabel: "+ Add photo",
+      link: "https://github.com/thentd2003/thentd2003.github.io/tree/main/projects/cluster-server",
+      linkLabel: "Full Report",
+      details: {
+        "Problem": "Build a small server out of four BeagleY-AI boards for an embedded systems course (ENSC 351) that looks like one web server to a client and keeps serving with zero failed requests when a worker crashes, freezes or overheats, then recovers that worker without anyone touching it.",
+        "Approach": "One board load-balances TCP traffic across three workers using UDP heartbeats, CPU load, temperature and INA219 current readings. Recovery is handed to the SoC's separate Cortex-R5F core, which cuts a dead worker's 5V through a normally-closed relay and shows every node's state on a 24-LED WS2812 ring. Linux and the R5 share a lock-free 4KB mailbox where every word has a single writer and requests are counters, so nothing is lost or handled twice.",
+        "My contribution": "All of the R5 side: the Zephyr firmware (relay state machine, polled 25MHz time base after finding the timer interrupt isn't routed on this board, cycle-counted WS2812 bit-banging with ~150ns timing), the mailbox design, a host-side simulator and debug tool with 161 unit tests, the relay/LED/power wiring, plus a zero-dependency Node.js web dashboard with a load generator, fault-injection buttons and nine one-click end-to-end tests.",
+        "Outcome": "Demoed successfully in December 2026: a worker crashed under load gave 0 failed requests, and a power cycle completed even with Linux on the load balancer hung. Along the way we traced worker boot loops after power cycling to a 2.6Ω drop in thin jumper wires on the 5V line and rewired it."
+      }
+    },
+    {
+      designator: "U7",
       section: "digital",
       status: "Complete",
       statusClass: "",
@@ -145,7 +165,7 @@ window.SITE_DATA = {
       }
     },
     {
-      designator: "U7",
+      designator: "U8",
       section: "digital",
       status: "Complete",
       statusClass: "",
